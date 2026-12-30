@@ -77,6 +77,7 @@ func (cfg *Config) handlerListAllChirps(w http.ResponseWriter, r *http.Request) 
 	dbChirps, err := cfg.db.ListChirps(r.Context())
 	if err != nil {
 		respondWithError(w, http.StatusInternalServerError, "Can't query database")
+		return
 	}
 
 	chirps := []Chirp{}
