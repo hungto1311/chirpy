@@ -94,3 +94,24 @@ func (cfg *Config) handlerListAllChirps(w http.ResponseWriter, r *http.Request) 
 
 	respondWithJSON(w, http.StatusOK, chirps)
 }
+
+func (cfg *Config) handlerGetChirp(w http.ResponseWriter, r *http.Request) {
+	chirpID, err := uuid.Parse(r.PathValue("chirpID"))
+	if err != nil {
+		respondWithError(w, http.StatusBadRequest, "Invalid ID")
+		return
+	}
+
+	dbChirp, err := cfg.db.GetChirp(r.Context(), chirpID)
+	if err != nil {
+		respondWithError(w, http.StatusNotFound, "Chirp doesn't exist")
+		return
+	}
+	respondWithJSON(w, http.StatusOK, Chirp{
+		ID: dbChirp.ID,
+		CreatedAt: dbChirp.CreatedAt,
+		UpdatedAt: dbChirp.UpdatedAt,
+		Body: dbChirp.Body,
+		UserID: dbChirp.UserID,
+	})
+}
