@@ -35,6 +35,6 @@ func (cfg *Config) Routes() http.Handler {
 	mux.HandleFunc("POST /api/chirps", cfg.handlerCreateChirp)
 	mux.HandleFunc("GET /api/chirps", cfg.handlerListAllChirps)
 	mux.HandleFunc("GET /api/chirps/{chirpID}", cfg.handlerGetChirp)
-
+	mux.HandleFunc("POST /api/login", cfg.handlerLogin)
 	return mux
 }
