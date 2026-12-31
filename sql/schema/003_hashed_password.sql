@@ -5,4 +5,4 @@ NOT NULL DEFAULT 'unset';
 
 -- +goose Down
 ALTER TABLE users
-DROP COLUM hashed_password;
+DROP COLUMN hashed_password;
