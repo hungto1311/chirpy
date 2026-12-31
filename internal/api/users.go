@@ -19,7 +19,7 @@ type User struct {
 
 func (cfg *Config) handlerCreateUser(w http.ResponseWriter, r *http.Request) {
 	type parameters struct {
-		Email string `json:"email"`
+		Email    string `json:"email"`
 		Password string `json:"password"`
 	}
 
@@ -41,7 +41,7 @@ func (cfg *Config) handlerCreateUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	dbUser, err := cfg.db.CreateUser(r.Context(), database.CreateUserParams{
-		Email: params.Email,
+		Email:          params.Email,
 		HashedPassword: hashedPassword,
 	})
 	if err != nil {

@@ -9,7 +9,7 @@ import (
 
 func (cfg *Config) handlerLogin(w http.ResponseWriter, r *http.Request) {
 	type parameters struct {
-		Email string `json:"email"`
+		Email    string `json:"email"`
 		Password string `json:"password"`
 	}
 
@@ -30,9 +30,9 @@ func (cfg *Config) handlerLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	respondWithJSON(w, http.StatusOK, User{
-		ID: dbUser.ID,
+		ID:        dbUser.ID,
 		CreatedAt: dbUser.CreatedAt,
 		UpdatedAt: dbUser.UpdatedAt,
-		Email: dbUser.Email,
+		Email:     dbUser.Email,
 	})
 }

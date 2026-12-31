@@ -84,14 +84,13 @@ func (cfg *Config) handlerListAllChirps(w http.ResponseWriter, r *http.Request) 
 
 	for _, dbChirp := range dbChirps {
 		chirps = append(chirps, Chirp{
-			ID: dbChirp.ID,
+			ID:        dbChirp.ID,
 			CreatedAt: dbChirp.CreatedAt,
 			UpdatedAt: dbChirp.UpdatedAt,
-			Body: dbChirp.Body,
-			UserID: dbChirp.UserID,
+			Body:      dbChirp.Body,
+			UserID:    dbChirp.UserID,
 		})
 	}
-
 
 	respondWithJSON(w, http.StatusOK, chirps)
 }
@@ -109,10 +108,10 @@ func (cfg *Config) handlerGetChirp(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	respondWithJSON(w, http.StatusOK, Chirp{
-		ID: dbChirp.ID,
+		ID:        dbChirp.ID,
 		CreatedAt: dbChirp.CreatedAt,
 		UpdatedAt: dbChirp.UpdatedAt,
-		Body: dbChirp.Body,
-		UserID: dbChirp.UserID,
+		Body:      dbChirp.Body,
+		UserID:    dbChirp.UserID,
 	})
 }
