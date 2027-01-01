@@ -12,13 +12,15 @@ type Config struct {
 	db             *database.Queries
 	platform       string
 	filepathRoot   string
+	jwtSecret      string
 }
 
-func NewConfig(db *database.Queries, platform, filepathRoot string) *Config {
+func NewConfig(db *database.Queries, platform, filepathRoot string, jwtSecret string) *Config {
 	return &Config{
 		db:           db,
 		platform:     platform,
 		filepathRoot: filepathRoot,
+		jwtSecret:    jwtSecret,
 	}
 }
 
