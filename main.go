@@ -20,6 +20,11 @@ const (
 func main() {
 	godotenv.Load()
 
+	jwtSecret := os.Getenv("JWT_SECRET")
+	if jwtSecret == "" {
+		log.Fatal("JWT_SECRET environment variable is not set")
+	}
+
 	dbURL := os.Getenv("DB_URL")
 	db, err := sql.Open("postgres", dbURL)
 	if err != nil {
@@ -30,7 +35,6 @@ func main() {
 	dbQueries := database.New(db)
 	platform := os.Getenv("PLATFORM")
 
-	jwtSecret := os.Getenv("JWT_SECRET")
 
 	apiCfg := api.NewConfig(dbQueries, platform, filepathRoot, jwtSecret)
 	server := &http.Server{
