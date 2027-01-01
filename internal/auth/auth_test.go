@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"net/http"
 	"testing"
 	"time"
 
@@ -52,5 +53,60 @@ func TestWrongSecretJWT(t *testing.T) {
 	_, err = ValidateJWT(token, "wrong-secret")
 	if err == nil {
 		t.Fatal("expected an error for wrong secret, got nil")
+	}
+}
+
+func TestGetBearerTokenValid(t *testing.T) {
+	headers := http.Header{}
+	headers.Set("Authorization", "Bearer my-token")
+
+	token, err := GetBearerToken(headers)
+	if err != nil {
+		t.Fatalf("expected no error for valid token, got %v", err)
+	}
+	if token != "my-token" {
+		t.Fatalf("expected my-token, got %v", token)
+	}
+}
+
+func TestGetBearerTokenExtraWhitespace(t *testing.T) {
+	headers := http.Header{}
+	headers.Set("Authorization", "Bearer   my-token  ")
+
+	token, err := GetBearerToken(headers)
+	if err != nil {
+		t.Fatalf("expected no error for valid token with extra whitespace, got %v", err)
+	}
+	if token != "my-token" {
+		t.Fatalf("expected my-token, got %q", token)
+	}
+}
+
+func TestGetBearerTokenMissingHeader(t *testing.T) {
+	headers := http.Header{}
+
+	_, err := GetBearerToken(headers)
+	if err == nil {
+		t.Fatal("expected an error for missing Authorization header, got nil")
+	}
+}
+
+func TestGetBearerTokenMalformedHeader(t *testing.T) {
+	headers := http.Header{}
+	headers.Set("Authorization", "Basic abc123")
+
+	_, err := GetBearerToken(headers)
+	if err == nil {
+		t.Fatal("expected an error for non-Bearer Authorization header, got nil")
+	}
+}
+
+func TestGetBearerTokenEmptyToken(t *testing.T) {
+	headers := http.Header{}
+	headers.Set("Authorization", "Bearer    ")
+
+	_, err := GetBearerToken(headers)
+	if err == nil {
+		t.Fatal("expected an error for empty bearer token, got nil")
 	}
 }
