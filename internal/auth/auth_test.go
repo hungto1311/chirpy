@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"encoding/hex"
 	"net/http"
 	"testing"
 	"time"
@@ -108,5 +109,20 @@ func TestGetBearerTokenEmptyToken(t *testing.T) {
 	_, err := GetBearerToken(headers)
 	if err == nil {
 		t.Fatal("expected an error for empty bearer token, got nil")
+	}
+}
+
+func TestMakeRefreshToken(t *testing.T) {
+	token1 := MakeRefreshToken()
+	token2 := MakeRefreshToken()
+
+	if len(token1) != 64 {
+		t.Fatalf("expected token length 64, got %d", len(token1))
+	}
+	if _, err := hex.DecodeString(token1); err != nil {
+		t.Fatalf("expected valid hex token, got error: %v", err)
+	}
+	if token1 == token2 {
+		t.Fatal("expected different tokens on consecutive calls")
 	}
 }
