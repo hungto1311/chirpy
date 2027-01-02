@@ -35,7 +35,6 @@ func main() {
 	dbQueries := database.New(db)
 	platform := os.Getenv("PLATFORM")
 
-
 	apiCfg := api.NewConfig(dbQueries, platform, filepathRoot, jwtSecret)
 	server := &http.Server{
 		Addr:    serverAddr,
